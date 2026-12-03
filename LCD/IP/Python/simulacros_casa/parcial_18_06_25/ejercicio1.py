@@ -2,19 +2,25 @@
 
 #cantidad_parejas_que_suman (in s: seq⟨Z⟩, in n: Z) : Z
 
-def cantidad_parejas_que_suman(s:list[int], n:int)->int:
-    pareja: list[int] = []
-    cuenta:int = 0
-    i:int = 0
-    while i <= len(s)-1:
-        long_restante: int = len(s)-i-1
-        j:int = i+1
-        while j+i <= long_restante:
+def cantidad_de_parejas_que_suman(s:list[int],n:int):
+
+    contador:int = 0
+    for i in range(len(s)):
+        for j in range(i,len(s)):
             if s[i]+s[j]==n:
-                cuenta += 1
-            #print(j)
-            j += 1
-        i += 1
-    return cuenta
+                contador += 1
+
+    return contador
+
+print(cantidad_de_parejas_que_suman([1,3,2,5,4,8],5))
+
+
+#agarro el i-esimo elemento
+#a partir de ese i-esimo selecciono el j-esimo. si s[i]+s[j]==n entonces contador += 1
+#si no nada.
+#repito
+#cuando llego al final continuo en i+1
+
+
         
 #print(cantidad_parejas_que_suman([1,1], 2))
