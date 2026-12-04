@@ -26,3 +26,54 @@ mazo: [(4, "rojo"), (10, "negro"),
 0m5) (10, "negro"), (1, "rojo"), (7, "negro")i
 La pila resultante de generar_baraja_ordenada(mazo) des
 [(10, "negro"), (7, "negro"), (4, "rojo"),(1, "roiodesde el fondo hacia el tope debe ser:"""
+
+
+from queue import LifoQueue as Pila
+
+cola_prueba: Pila = Pila()
+
+cola_prueba.put((6,"negro"))
+cola_prueba.put((10,"rojo"))
+cola_prueba.put((13,"rojo"))
+cola_prueba.put((3,"negro"))
+cola_prueba.put((12,"rojo"))
+cola_prueba.put((1,"negro"))
+cola_prueba.put((11,"negro"))
+cola_prueba.put((2,"rojo"))
+cola_prueba.put((7,"negro"))
+cola_prueba.put((5,"negro"))
+cola_prueba.put((1,"rojo"))
+
+
+
+#rojos arriba
+def generar_baraja_ordenada(mazo:Pila)->Pila:
+    lista_palo_negro: list[tuple[int,str]]= []
+    lista_palo_rojo: list[tuple[int,str]]= []
+    
+    while not mazo.empty():
+        carta: tuple[int,str] = mazo.get()
+        
+        palo: str = carta[1]
+        #numero: int = carta[1]
+        if palo == "negro":
+            lista_palo_negro.append(carta)
+        else:
+            lista_palo_rojo.append(carta)
+
+
+    res: Pila = Pila()
+
+    for carta in lista_palo_negro:
+        res.put(carta)
+
+    for carta in lista_palo_rojo:
+        res.put(carta)
+
+    return res
+
+
+resultado = generar_baraja_ordenada(cola_prueba)
+
+while not resultado.empty():
+    print(resultado.get())
