@@ -118,18 +118,6 @@ def long_mayorASiete(s:list)->bool:
 #print(long_mayorASiete(["octagenario","octagenario","octagenario","octagenario"]))
 
 
-# def es_palindroma(s:str)->bool:
-#     if s == [] or len(s)==1:
-#         return True
-#     else:
-#         res : bool = True
-#         for i in range(len(s)):
-#             if s[i]==s[-1-i]:    <---- no permitido
-#                 res = True and res
-#             else:
-#                 return False
-#         return True
-
 
 def es_palindroma(s: str) -> bool:
     i: int = 0
